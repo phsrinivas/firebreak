@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firebreak: where should the line go?</title>
+<meta name="description" content="An interactive wildfire spread simulator that searches for the best places to put firebreaks.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Firebreak</h1>
+  <p>Wind, slope and fuel drive the fire. You have a limited length of firebreak. Where should it go?</p>
+</header>
+<main>
+  <section class="stage" aria-label="Fire map">
+    <div class="mapwrap">
+      <canvas id="map" width="1120" height="800" aria-label="Map of the landscape. Use the map tools to start a fire or draw firebreaks."></canvas>
+      <div id="wind" class="wind" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0-15 7 3 2 1.5V14h-4V1.5L-7 3z"/></svg><span></span></div>
+      <div id="tip" class="tip" hidden></div>
+    </div>
+    <div class="time">
+      <button id="play" class="primary" type="button">Play</button>
+      <input id="clock" type="range" min="0" max="240" step="1" value="240" aria-label="Time since the fire started">
+      <output id="clockOut">4 h 00 min</output>
+    </div>
+    <dl class="stats">
+      <div><dt>Homes reached</dt><dd id="sHomes">0</dd></div>
+      <div><dt>Area burned</dt><dd id="sArea">0</dd></div>
+      <div><dt>First home reached</dt><dd id="sFirst">never</dd></div>
+      <div><dt>Longest flames</dt><dd id="sFlame">0</dd></div>
+    </dl>
+    <ul id="legend" class="legend" aria-label="Map key"></ul>
+  </section>
+
+  <aside>
+    <section>
+      <h2>Map tools</h2>
+      <div class="seg" id="tools">
+        <button type="button" data-tool="fire" aria-pressed="true">Start fire</button>
+        <button type="button" data-tool="draw" aria-pressed="false">Draw break</button>
+        <button type="button" data-tool="erase" aria-pressed="false">Erase</button>
+        <button type="button" data-tool="fuel" aria-pressed="false">Paint fuel</button>
+      </div>
+      <p id="toolHelp" class="hint"></p>
+      <label id="fuelPick" hidden>Fuel to paint <select id="fuel"></select></label>
+    </section>
+
+    <section>
+      <h2>Weather</h2>
+      <label>Wind speed <output id="oWind"></output><input id="iWind" type="range" min="0" max="45" step="1" value="30"></label>
+      <label>Wind from <output id="oFrom"></output><input id="iFrom" type="range" min="0" max="355" step="5" value="270"></label>
+      <label>Dead fuel moisture <output id="oDead"></output><input id="iDead" type="range" min="2" max="20" step="1" value="5"></label>
+      <label>Live plant moisture <output id="oLive"></output><input id="iLive" type="range" min="40" max="200" step="5" value="80"></label>
+    </section>
+
+    <section>
+      <h2>Firebreak plan</h2>
+      <label>Length to spend <output id="oBudget"></output><input id="iBudget" type="range" min="20" max="100" step="5" value="60"></label>
+      <p class="hint">On the map now: <strong id="used">0 km</strong>, counting 30 m for each cleared cell</p>
+      <button id="optimize" class="primary wide" type="button">Find the best places</button>
+      <progress id="bar" max="1" value="0" hidden></progress>
+      <p id="status" class="hint" role="status">The search burns 24 possible fires against each idea, then tests its plan on 40 new ones.</p>
+      <div class="row"><button id="test" type="button">Test my breaks</button><button id="clear" type="button">Clear breaks</button></div>
+      <div id="results" hidden>
+        <h3>Average homes reached, 40 new fires</h3>
+        <ul id="plans"></ul>
+        <p class="hint">Every plan uses the same length, unless you drew your own. Select a plan to see it on the map.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Landscape</h2>
+      <div class="row"><label class="inline">Map number <input id="seed" type="number" min="1" max="99999" value="5"></label><button id="next" type="button">Next map</button></div>
+      <p class="hint">Every landscape is computer-generated. None of these places are real.</p>
+    </section>
+  </aside>
+</main>
+<footer>
+  <details>
+    <summary>How it works, and what it leaves out</summary>
+    <p>Spread rates come from the Rothermel (1972) surface fire model with Albini's (1976) adjustments and Anderson's 13 fuel models. In each 30 m cell the fire grows as an ellipse stretched by wind and slope. Arrival times are the fastest routes through the grid, the minimum travel time idea of Finney (2002).</p>
+    <p>The search traces the fastest path from each possible fire to each home, proposes breaks across the busiest paths, and keeps the ones that cut losses most.</p>
+    <p><strong>Left out:</strong> embers that jump a break, crown fire, changing weather, firefighting, and the fire's own wind. A break here always holds, and real ones can fail. This is a learning tool. Do not use it to plan for a real fire.</p>
+    <p><a href="tests/tests.html">Run the science checks</a> in your browser.</p>
+  </details>
+</footer>
+<script src="js/rothermel.js"></script>
+<script src="js/landscape.js"></script>
+<script src="js/spread.js"></script>
+<script src="js/optimizer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
