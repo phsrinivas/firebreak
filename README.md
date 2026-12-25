@@ -12,7 +12,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 - **Start fire**: click the map. **Play** shows the fire growing over 4 hours.
 - **Draw break**, **Erase**, **Paint fuel**: drag on the map.
-- **Find the best places**: runs the search, usually 10 to 30 seconds.
+- **Find the best places**: runs the search, usually in under a minute.
 - **Test my breaks**: scores the breaks you drew.
 
 ## How it works
