@@ -1,6 +1,6 @@
 /* Fire growth by minimum travel time (after Finney 2002): the arrival time at a cell is
  * the shortest travel time over all paths, found with Dijkstra's algorithm on the grid.
- * Each cell links to 48 neighbours (offsets up to 4 cells), and each link is timed piece by
+ * Each cell links to 48 neighbors (offsets up to 4 cells), and each link is timed piece by
  * piece through the cells it crosses, using the elliptical spread rate in that direction. */
 (function (root) {
   'use strict';

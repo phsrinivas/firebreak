@@ -27,7 +27,7 @@ Heat released by the burning fuel is on top, and the heat needed to ignite the n
 
 $$R(\theta) = R\,\frac{1 - e}{1 - e\cos\theta}$$
 
-**Growth.** The arrival time at a cell is the fastest route the fire can take to it (minimum travel time, after Finney 2002), found with Dijkstra's algorithm. Each cell links to 48 neighbours, and each link is timed piece by piece through the cells it crosses. A link is cut if it touches a break cell even at a corner, so fire cannot slip through diagonally.
+**Growth.** The arrival time at a cell is the fastest route the fire can take to it (minimum travel time, after Finney 2002), found with Dijkstra's algorithm. Each cell links to 48 neighbors, and each link is timed piece by piece through the cells it crosses. A link is cut if it touches a break cell even at a corner, so fire cannot slip through diagonally.
 
 **Search** (`js/optimizer.js`).
 1. Draw 24 possible fires with varied wind speed, wind direction and starting point.
@@ -52,7 +52,7 @@ $$R(\theta) = R\,\frac{1 - e}{1 - e\cos\theta}$$
 |---|---|---|
 | No breaks | 34.6 | |
 | Random breaks | 34.0 | -1.6% |
-| Arcs beside each neighbourhood | 28.6 | -17.4% |
+| Arcs beside each neighborhood | 28.6 | -17.4% |
 | Straight line upwind | 28.2 | -18.3% |
 | **Search** | **22.9** | **-33.9%** |
 

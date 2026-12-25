@@ -61,7 +61,7 @@
       fuel[i] = f;
     }
 
-    // Three neighbourhoods and some scattered homes, on the gentler ground.
+    // Three neighborhoods and some scattered homes, on the gentler ground.
     const slopeAt = (x, y) => Math.hypot(elev[y * nx + x + 1] - elev[y * nx + x - 1], elev[(y + 1) * nx + x] - elev[(y - 1) * nx + x]) / (2 * cell);
     const centers = [];
     const cx = nx * (0.5 + 0.12 * (r() - 0.5)), cy = ny * (0.5 + 0.12 * (r() - 0.5));

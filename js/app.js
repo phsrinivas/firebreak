@@ -18,7 +18,7 @@
 
   /* ---- Drawing ---- */
 
-  function drawBase() { // fuel colours, hill shading and 40 m contour lines
+  function drawBase() { // fuel colors, hill shading and 40 m contour lines
     const { nx, ny, elev, fuel } = L, W = nx * PX, H = ny * PX;
     base = document.createElement('canvas'); base.width = W; base.height = H;
     const c = base.getContext('2d'), im = c.createImageData(W, H), rgb = {};
@@ -154,7 +154,7 @@
   const baselines = (budget) => [
     { name: 'No breaks', brk: new Uint8Array(L.nx * L.ny) },
     { name: 'Straight line upwind', brk: FB.upwindLine(L, weather(), budget, 18) },
-    { name: 'Arcs by each neighbourhood', brk: FB.upwindArcs(L, weather(), budget, 3) },
+    { name: 'Arcs by each neighborhood', brk: FB.upwindArcs(L, weather(), budget, 3) },
   ];
 
   async function run(kind) {

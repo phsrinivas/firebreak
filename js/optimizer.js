@@ -193,7 +193,7 @@
     return { brk, segments: segs, cells: used, before, after: cur };
   }
 
-  /* Splits a finished layout into pieces of up to `len` neighbouring cells. */
+  /* Splits a finished layout into pieces of up to `len` neighboring cells. */
   function chop(L, layout, len) {
     const left = new Set(), out = [];
     layout.forEach((b, i) => { if (b) left.add(i); });
@@ -231,7 +231,7 @@
     return brk;
   }
 
-  /* An arc on the upwind side of each neighbourhood, sharing the budget by size. */
+  /* An arc on the upwind side of each neighborhood, sharing the budget by size. */
   function upwindArcs(L, weather, budget, gap) {
     const brk = new Uint8Array(L.nx * L.ny), a0 = Math.atan2(-Math.cos((weather.from * Math.PI) / 180), Math.sin((weather.from * Math.PI) / 180));
     const tot = L.centers.reduce((a, c) => a + c.r, 0);
